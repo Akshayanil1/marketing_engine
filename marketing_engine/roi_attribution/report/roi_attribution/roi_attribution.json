@@ -1,0 +1,14 @@
+{
+    "name": "ROI Attribution",
+    "module": "ROI & Attribution",
+    "doctype": "Report",
+    "report_type": "Script Report",
+    "script": "marketing_engine.roi_attribution.report.roi_attribution.roi_attribution",
+    "is_standard": "Yes",
+    "filters": [
+        {"fieldname": "campaign_type", "fieldtype": "Select", "label": "Campaign Type", "options": "\nMeta Ads\nGoogle Ads\nSEO\nEmail\nContent\nOther"},
+        {"fieldname": "from_date", "fieldtype": "Date", "label": "From Date"},
+        {"fieldname": "to_date", "fieldtype": "Date", "label": "To Date"}
+    ],
+    "permissions": [{"role": "System Manager"}, {"role": "Marketing Manager"}]
+}

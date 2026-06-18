@@ -1,0 +1,13 @@
+{
+    "name": "SEO Rank Tracker",
+    "module": "SEO Tracker",
+    "doctype": "Report",
+    "report_type": "Script Report",
+    "script": "marketing_engine.seo_tracker.report.seo_rank_tracker.seo_rank_tracker",
+    "is_standard": "Yes",
+    "filters": [
+        {"fieldname": "keyword", "fieldtype": "Data", "label": "Keyword"},
+        {"fieldname": "search_engine", "fieldtype": "Select", "label": "Search Engine", "options": "\nGoogle\nBing\nDuckDuckGo"}
+    ],
+    "permissions": [{"role": "System Manager"}, {"role": "Marketing Manager"}]
+}

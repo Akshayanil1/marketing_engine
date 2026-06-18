@@ -1,0 +1,105 @@
+{
+    "name": "SEO Keyword",
+    "module": "SEO Tracker",
+    "doctype": "DocType",
+    "document_type": "Document",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "keyword",
+            "fieldtype": "Data",
+            "label": "Keyword",
+            "reqd": 1,
+            "unique": 1
+        },
+        {
+            "fieldname": "target_url",
+            "fieldtype": "Data",
+            "label": "Target URL",
+            "reqd": 1,
+            "description": "The URL to check ranking for"
+        },
+        {
+            "fieldname": "search_engine",
+            "fieldtype": "Select",
+            "label": "Search Engine",
+            "options": "Google\nBing\nDuckDuckGo",
+            "default": "Google"
+        },
+        {
+            "fieldname": "country",
+            "fieldtype": "Data",
+            "label": "Country",
+            "default": "us",
+            "description": "ISO country code for localized search"
+        },
+        {
+            "fieldname": "language",
+            "fieldtype": "Data",
+            "label": "Language",
+            "default": "en"
+        },
+        {
+            "fieldname": "is_active",
+            "fieldtype": "Check",
+            "label": "Active",
+            "default": 1
+        },
+        {
+            "fieldname": "current_position",
+            "fieldtype": "Int",
+            "label": "Current Position",
+            "read_only": 1
+        },
+        {
+            "fieldname": "previous_position",
+            "fieldtype": "Int",
+            "label": "Previous Position",
+            "read_only": 1
+        },
+        {
+            "fieldname": "position_change",
+            "fieldtype": "Int",
+            "label": "Position Change",
+            "read_only": 1,
+            "description": "Positive = improved, Negative = dropped"
+        },
+        {
+            "fieldname": "best_position",
+            "fieldtype": "Int",
+            "label": "Best Position",
+            "read_only": 1
+        },
+        {
+            "fieldname": "last_checked",
+            "fieldtype": "Datetime",
+            "label": "Last Checked",
+            "read_only": 1
+        },
+        {
+            "fieldname": "rank_history",
+            "fieldtype": "Table",
+            "label": "Rank History",
+            "options": "SEO Rank History Item"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Marketing Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "title_field": "keyword",
+    "search_fields": "keyword,target_url"
+}

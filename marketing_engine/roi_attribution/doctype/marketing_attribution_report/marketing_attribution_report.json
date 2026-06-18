@@ -1,0 +1,81 @@
+{
+    "name": "Marketing Attribution Report",
+    "module": "ROI & Attribution",
+    "doctype": "DocType",
+    "document_type": "Document",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "campaign",
+            "fieldtype": "Link",
+            "label": "Campaign",
+            "options": "Marketing Campaign",
+            "reqd": 1
+        },
+        {
+            "fieldname": "report_date",
+            "fieldtype": "Date",
+            "label": "Report Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "period_spend",
+            "fieldtype": "Currency",
+            "label": "Period Spend"
+        },
+        {
+            "fieldname": "period_revenue",
+            "fieldtype": "Currency",
+            "label": "Period Revenue"
+        },
+        {
+            "fieldname": "period_leads",
+            "fieldtype": "Int",
+            "label": "Period Leads"
+        },
+        {
+            "fieldname": "period_conversions",
+            "fieldtype": "Int",
+            "label": "Period Conversions"
+        },
+        {
+            "fieldname": "period_roas",
+            "fieldtype": "Float",
+            "label": "Period ROAS",
+            "read_only": 1
+        },
+        {
+            "fieldname": "cumulative_spend",
+            "fieldtype": "Currency",
+            "label": "Cumulative Spend"
+        },
+        {
+            "fieldname": "cumulative_revenue",
+            "fieldtype": "Currency",
+            "label": "Cumulative Revenue"
+        },
+        {
+            "fieldname": "cumulative_roas",
+            "fieldtype": "Float",
+            "label": "Cumulative ROAS",
+            "read_only": 1
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        },
+        {
+            "role": "Marketing Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "report_date",
+    "sort_order": "DESC",
+    "unique_duplicates": "Campaign, Report Date"
+}

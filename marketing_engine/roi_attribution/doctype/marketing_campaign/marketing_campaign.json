@@ -1,0 +1,103 @@
+{
+    "name": "Marketing Campaign",
+    "module": "ROI & Attribution",
+    "doctype": "DocType",
+    "document_type": "Document",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "campaign_name",
+            "fieldtype": "Data",
+            "label": "Campaign Name",
+            "reqd": 1
+        },
+        {
+            "fieldname": "campaign_type",
+            "fieldtype": "Select",
+            "label": "Type",
+            "options": "Meta Ads\nGoogle Ads\nSEO\nEmail\nContent\nOther",
+            "reqd": 1
+        },
+        {
+            "fieldname": "start_date",
+            "fieldtype": "Date",
+            "label": "Start Date"
+        },
+        {
+            "fieldname": "end_date",
+            "fieldtype": "Date",
+            "label": "End Date"
+        },
+        {
+            "fieldname": "total_budget",
+            "fieldtype": "Currency",
+            "label": "Total Budget"
+        },
+        {
+            "fieldname": "total_spend",
+            "fieldtype": "Currency",
+            "label": "Total Spend",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_revenue",
+            "fieldtype": "Currency",
+            "label": "Revenue Attributed",
+            "read_only": 1
+        },
+        {
+            "fieldname": "roas",
+            "fieldtype": "Float",
+            "label": "ROAS",
+            "read_only": 1,
+            "description": "Return on Ad Spend = Revenue / Spend"
+        },
+        {
+            "fieldname": "total_leads",
+            "fieldtype": "Int",
+            "label": "Leads Generated",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_conversions",
+            "fieldtype": "Int",
+            "label": "Conversions",
+            "read_only": 1
+        },
+        {
+            "fieldname": "cost_per_lead",
+            "fieldtype": "Currency",
+            "label": "Cost Per Lead",
+            "read_only": 1
+        },
+        {
+            "fieldname": "cost_per_conversion",
+            "fieldtype": "Currency",
+            "label": "Cost Per Conversion",
+            "read_only": 1
+        },
+        {
+            "fieldname": "linked_meta_campaign",
+            "fieldtype": "Link",
+            "label": "Linked Meta Campaign",
+            "options": "Meta Ads Campaign"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Marketing Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

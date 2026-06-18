@@ -1,0 +1,14 @@
+{
+    "name": "Meta Ads Performance",
+    "module": "Meta Ads",
+    "doctype": "Report",
+    "report_type": "Script Report",
+    "script": "marketing_engine.meta_ads.report.meta_ads_performance.meta_ads_performance",
+    "is_standard": "Yes",
+    "filters": [
+        {"fieldname": "campaign", "fieldtype": "Link", "label": "Campaign", "options": "Meta Ads Campaign"},
+        {"fieldname": "from_date", "fieldtype": "Date", "label": "From Date"},
+        {"fieldname": "to_date", "fieldtype": "Date", "label": "To Date"}
+    ],
+    "permissions": [{"role": "System Manager"}, {"role": "Marketing Manager"}]
+}

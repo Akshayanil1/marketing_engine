@@ -1,0 +1,88 @@
+{
+    "name": "Meta Ads Daily Sync",
+    "module": "Meta Ads",
+    "doctype": "DocType",
+    "document_type": "Document",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "campaign",
+            "fieldtype": "Link",
+            "label": "Campaign",
+            "options": "Meta Ads Campaign",
+            "reqd": 1
+        },
+        {
+            "fieldname": "sync_date",
+            "fieldtype": "Date",
+            "label": "Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "spend",
+            "fieldtype": "Currency",
+            "label": "Spend",
+            "reqd": 1
+        },
+        {
+            "fieldname": "impressions",
+            "fieldtype": "Int",
+            "label": "Impressions",
+            "reqd": 1
+        },
+        {
+            "fieldname": "clicks",
+            "fieldtype": "Int",
+            "label": "Clicks",
+            "reqd": 1
+        },
+        {
+            "fieldname": "leads",
+            "fieldtype": "Int",
+            "label": "Leads",
+            "default": 0
+        },
+        {
+            "fieldname": "ctr",
+            "fieldtype": "Float",
+            "label": "CTR %",
+            "read_only": 1
+        },
+        {
+            "fieldname": "cpc",
+            "fieldtype": "Currency",
+            "label": "CPC",
+            "read_only": 1
+        },
+        {
+            "fieldname": "reach",
+            "fieldtype": "Int",
+            "label": "Reach"
+        },
+        {
+            "fieldname": "cost_per_lead",
+            "fieldtype": "Currency",
+            "label": "Cost Per Lead",
+            "read_only": 1,
+            "description": "Spend / Leads"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Marketing Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "unique_duplicates": "Campaign, Sync Date",
+    "sort_field": "sync_date",
+    "sort_order": "DESC"
+}

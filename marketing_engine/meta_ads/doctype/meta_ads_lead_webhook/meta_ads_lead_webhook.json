@@ -1,0 +1,87 @@
+{
+    "name": "Meta Ads Lead Webhook",
+    "module": "Meta Ads",
+    "doctype": "DocType",
+    "document_type": "Document",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "lead_id",
+            "fieldtype": "Data",
+            "label": "Meta Lead ID",
+            "reqd": 1,
+            "unique": 1
+        },
+        {
+            "fieldname": "campaign",
+            "fieldtype": "Link",
+            "label": "Campaign",
+            "options": "Meta Ads Campaign"
+        },
+        {
+            "fieldname": "full_name",
+            "fieldtype": "Data",
+            "label": "Full Name"
+        },
+        {
+            "fieldname": "email",
+            "fieldtype": "Data",
+            "label": "Email",
+            "options": "Email"
+        },
+        {
+            "fieldname": "phone",
+            "fieldtype": "Data",
+            "label": "Phone"
+        },
+        {
+            "fieldname": "form_data",
+            "fieldtype": "Code",
+            "label": "Raw Form Data",
+            "options": "JSON",
+            "read_only": 1
+        },
+        {
+            "fieldname": "erpnext_lead",
+            "fieldtype": "Link",
+            "label": "ERPNext Lead",
+            "options": "Lead",
+            "read_only": 1
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Pending\nProcessed\nFailed\nDuplicate",
+            "default": "Pending"
+        },
+        {
+            "fieldname": "error_message",
+            "fieldtype": "Small Text",
+            "label": "Error Message",
+            "read_only": 1
+        },
+        {
+            "fieldname": "processed_on",
+            "fieldtype": "Datetime",
+            "label": "Processed On",
+            "read_only": 1
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Marketing Manager",
+            "read": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC"
+}

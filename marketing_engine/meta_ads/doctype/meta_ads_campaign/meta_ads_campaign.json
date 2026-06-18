@@ -1,0 +1,127 @@
+{
+    "name": "Meta Ads Campaign",
+    "module": "Meta Ads",
+    "doctype": "DocType",
+    "document_type": "Document",
+    "engine": "InnoDB",
+    "fields": [
+        {
+            "fieldname": "campaign_name",
+            "fieldtype": "Data",
+            "label": "Campaign Name",
+            "reqd": 1,
+            "unique": 1
+        },
+        {
+            "fieldname": "campaign_id",
+            "fieldtype": "Data",
+            "label": "Meta Campaign ID",
+            "reqd": 1,
+            "unique": 1,
+            "description": "The campaign ID from Meta Graph API"
+        },
+        {
+            "fieldname": "ad_account_id",
+            "fieldtype": "Data",
+            "label": "Ad Account ID",
+            "reqd": 1,
+            "description": "act_<account_id>"
+        },
+        {
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "label": "Status",
+            "options": "Active\nPaused\nArchived",
+            "default": "Active"
+        },
+        {
+            "fieldname": "objective",
+            "fieldtype": "Data",
+            "label": "Campaign Objective",
+            "read_only": 1
+        },
+        {
+            "fieldname": "budget_daily",
+            "fieldtype": "Currency",
+            "label": "Daily Budget"
+        },
+        {
+            "fieldname": "start_date",
+            "fieldtype": "Date",
+            "label": "Start Date"
+        },
+        {
+            "fieldname": "end_date",
+            "fieldtype": "Date",
+            "label": "End Date"
+        },
+        {
+            "fieldname": "total_spend",
+            "fieldtype": "Currency",
+            "label": "Total Spend",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_impressions",
+            "fieldtype": "Int",
+            "label": "Total Impressions",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_clicks",
+            "fieldtype": "Int",
+            "label": "Total Clicks",
+            "read_only": 1
+        },
+        {
+            "fieldname": "total_leads",
+            "fieldtype": "Int",
+            "label": "Total Leads",
+            "read_only": 1
+        },
+        {
+            "fieldname": "avg_ctr",
+            "fieldtype": "Float",
+            "label": "Avg CTR %",
+            "read_only": 1
+        },
+        {
+            "fieldname": "avg_cpc",
+            "fieldtype": "Currency",
+            "label": "Avg CPC",
+            "read_only": 1
+        },
+        {
+            "fieldname": "last_synced",
+            "fieldtype": "Datetime",
+            "label": "Last Synced",
+            "read_only": 1
+        },
+        {
+            "fieldname": "sync_log",
+            "fieldtype": "Small Text",
+            "label": "Sync Log",
+            "read_only": 1,
+            "hidden": 1
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "Marketing Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "title_field": "campaign_name",
+    "search_fields": "campaign_name,campaign_id"
+}
